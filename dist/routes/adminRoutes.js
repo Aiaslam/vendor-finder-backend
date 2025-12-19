@@ -1,0 +1,25 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = __importDefault(require("express"));
+const adminAuthService_1 = __importDefault(require("../services/authService/adminAuthService"));
+const adminDependences_1 = __importDefault(require("../core/dependencies/adminDependences"));
+const diContainer = new adminDependences_1.default();
+diContainer.setup();
+const adminController = diContainer.get('AdminController');
+console.log('adminController:,', adminController);
+// import {  adminRepository, vendorRepository,mailService,userRepository } from '../core/dependencies/adminDependences';
+const authservice = new adminAuthService_1.default();
+// const adminController = new AdminController(adminRepository,vendorRepository,authservice,mailService,userRepository);
+const router = express_1.default.Router();
+router.post('/login', adminController.login.bind(adminController));
+router.get('/vendors/awaiting-approval', adminController.getVendorsAwaitingApproval.bind(adminController));
+router.post('/vendors/approve/:vendorId', adminController.approveVendor.bind(adminController));
+router.post('/vendors/reject/:vendorId', adminController.rejectVendor.bind(adminController));
+router.post('/block-Vendor/:vendorId', adminController.vendorBlock.bind(adminController));
+router.post('/block-user/:userId', adminController.userBlock.bind(adminController));
+router.get('/getAllVendors', adminController.getAllVendors.bind(adminController));
+router.get('/getAllUsers', adminController.getAllUsers.bind(adminController));
+exports.default = router;
