@@ -1,34 +1,22 @@
 import mongoose, { Document, Schema } from 'mongoose';
-import { IVendor,Ratings,Review,PriceRange } from '../../models/interfaces/Ivendor';
+import { IVendor,Ratings,PriceRange } from '../../models/interfaces/Ivendor';
 
 
-// export interface IVendor extends Document {
-//   businessName: string;  // Updated from 'name' to 'businessName'
-//   vendorName: string;    // Added 'vendorName' as per previous details
-//   email: string;
-//   phoneNumber: string;   // Added 'phoneNumber'
-//   businessType: string;  // Added 'businessType'
-//   password: string;
-//   status: string;
-//   isProfileComplete: boolean;  
-//   profilePhoto?: string | null;
-//   description?: string;
-//   isBlocked: Boolean;
-
-//   location?:string;   // Updated from 'status' to 'isApproved'
-//   createdAt: Date;       // Added 'createdAt'
-//   updatedAt: Date;       // Added 'updatedAt'
-//   role: string;
-// }
 
 
+interface Review {
+    userId: string;
+    userName:string;
+    comment: string;
+    createdAt: Date;
+}
 
 const vendorSchema: Schema = new Schema({
-  businessName: { type: String, required: true }, // Updated from 'name'
-  vendorName: { type: String, required: true },   // Added 'vendorName'
+  businessName: { type: String, required: true }, 
+  vendorName: { type: String, required: true },   
   email: { type: String, required: true, unique: true },
-  phoneNumber: { type: String, required: true },   // Added 'phoneNumber'
-  businessType: { type: String, required: true },  // Added 'businessType'
+  phoneNumber: { type: String, required: true },  
+  businessType: { type: String, required: true },
   priceRange: {
     type: {
       min: { type: Number, required: true },
@@ -55,6 +43,10 @@ reviews: [
             ref: 'User',
             required: true,
         },
+         userName: {
+                    type: String,
+                    default: 'Anonymous',
+                },
         comment: {
             type: String,
             required: true,
@@ -79,10 +71,10 @@ reviews: [
   description: { type: String },
   isBlocked: { type: Boolean, default: false },
 
-  location:{ type: String},   // Updated from 'status'
-  createdAt: { type: Date, default: Date.now },     // Added 'createdAt'
-  updatedAt: { type: Date, default: Date.now },     // Added 'updatedAt'
-  role: { type: String, required: true },           // Added 'role'
+  location:{ type: String},   
+  createdAt: { type: Date, default: Date.now },  
+  updatedAt: { type: Date, default: Date.now },    
+  role: { type: String, required: true },          
 });
 
 // Create and export the Vendor model

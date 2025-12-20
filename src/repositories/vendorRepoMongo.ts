@@ -125,7 +125,36 @@ class VendorRepoMongo implements IvendorRepository {
     }
 }
 
+async addReview(vendorId: string, userId: string,userName:string, comment: string, rating: number): Promise<IVendor|null> {
+    try{
+    console.log('vendorId,userId,comment,rating  from add review repository!!!!!!!!!!!!......',vendorId,userId,comment,rating);
 
+    const vendor = await Vendor.findById(vendorId);
+    if (!vendor) return null;
+
+    const alreadyReviewed = vendor.reviews.some((review: any) => review.userId?.toString() === userId);
+    if (alreadyReviewed) {
+      throw new Error('User has already submitted a review for this post'); // Prevent duplicate reviews per user/vendor pair.
+    }
+
+    // Add the new review
+    vendor.reviews.push({ userId, userName,comment, rating, createdAt: new Date() });
+
+    // Recalculate the ratings
+    const totalReviews = vendor.reviews.length;
+    const avgRating =
+      vendor.reviews.reduce((acc, rev) => acc + rev.rating, 0) / totalReviews;
+
+    vendor.ratings = { average: avgRating, count: totalReviews };
+    vendor.updatedAt = new Date();
+
+     await vendor.save();
+     return vendor.toObject() as IVendor
+    }catch(error){
+      console.error('Error updating vendor:', error);
+      throw error;
+    }
+  }
 
 }
 

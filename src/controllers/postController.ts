@@ -9,7 +9,7 @@ import updatePostService from '../services/postService/updatePost';
 import { GetVendorPostService } from '../services/postService/getVendorPost';
 import { DisplayPostService } from '../services/postService/displayPostToUser';
 import { GetPostByIdService } from '../services/postService/getPostById';
-import AddReviewToPost from '../services/postService/addReview';
+// import AddReviewToPost from '../services/postService/addReview';
 // DisplayPostService
 class PostController {
   private createPostService: CreatePostService;

@@ -62,6 +62,7 @@ router.get("/get-Availability/:vendorId", vendorController.getAvailability.bind(
 router.post("/update-Availability/:vendorId", authenticateToken,checkIfVendorBlocked, ensureVendorContext, vendorController.updateAvailability.bind(vendorController)) // Require auth and explicit vendorId param to align with controller expectations.
 router.delete("/availability/:vendorId/:date", authenticateToken,checkIfVendorBlocked, ensureVendorContext, vendorController.deleteSlot.bind(vendorController))
 
+router.post('/:id/reviews',vendorController.addReview.bind(vendorController))
 
 
 //post Route

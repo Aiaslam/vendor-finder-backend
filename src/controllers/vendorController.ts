@@ -32,7 +32,7 @@ import DeleteSlotService from '../services/vendorService/deleteSlot';
 import { CustomRequest } from '../core/shared/types/vendor/vendor';
 // import { CustomRequest } from '../../shared/types/vendor/vendor';
 import { CustomFile } from '../core/utils/interfaces/customFile';
-
+import AddReviewToVendor from '../services/vendorService/addReview';
 // class VendorController {
 
 
@@ -50,6 +50,7 @@ class VendorController {
   private getVendorAvailabilityService:GetVendorAvailabilityService;
   private editVendorAvailabilityService:EditVendorAvailabilityService;
   private deleteSlotService:DeleteSlotService;
+   private addReviewToVendor: AddReviewToVendor;
 
   constructor(
     sendOtpService: SendOtp,
@@ -64,7 +65,8 @@ class VendorController {
     authService: IAuthService,
     getVendorAvailabilityService:GetVendorAvailabilityService,
     editVendorAvailabilityService:EditVendorAvailabilityService,
-    deleteSlotService:DeleteSlotService
+    deleteSlotService:DeleteSlotService,
+     addReviewToVendor: AddReviewToVendor
 
 
   ) {
@@ -81,6 +83,7 @@ class VendorController {
     this.getVendorAvailabilityService=getVendorAvailabilityService;
     this.editVendorAvailabilityService=editVendorAvailabilityService,
     this.deleteSlotService=deleteSlotService
+       this.addReviewToVendor= addReviewToVendor;
 
 
   }
@@ -245,6 +248,39 @@ async deleteSlot(req: CustomRequest, res: Response) {
     res.status(500).json({ error: "Failed to delete slot" });
   }
 }
+ async addReview(req: Request, res: Response): Promise<void> {
+    try {
+      const { id } = req.params;
+      const { userId, comment, userName, rating } = req.body;
+
+      // Validation
+      if (!id) {
+        res.status(400).json({ success: false, error: { message: 'vendor ID is required', code: 'MISSING_POST_ID' } });
+        return;
+      }
+
+      if (!userId || !comment || !rating) {
+        res.status(400).json({ success: false, error: { message: 'userId, comment, and rating are required', code: 'MISSING_FIELDS' } });
+        return;
+      }
+
+      if (typeof rating !== 'number' || rating < 1 || rating > 5) {
+        res.status(400).json({ success: false, error: { message: 'Rating must be a number between 1 and 5', code: 'INVALID_RATING' } });
+        return;
+      }
+
+      const updatedVendor = await this.addReviewToVendor.execute(id, userId, userName || 'Anonymous', comment, rating);
+      
+      if (!updatedVendor) {
+        res.status(404).json({ success: false, error: { message: 'Post not found', code: 'POST_NOT_FOUND' } });
+        return;
+      }
+
+      res.status(201).json({ success: true, post: updatedVendor });
+    } catch (error) {
+       this.handleError(res, error)
+    }
+  }
 
 }
 

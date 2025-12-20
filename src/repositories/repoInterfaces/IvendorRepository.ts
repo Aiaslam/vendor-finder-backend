@@ -9,6 +9,7 @@ interface IvendorRepository{
     updateBlock(vendorId:string,isBlocked:Boolean): Promise<IVendor | null>
     updateVendorStatus(id:string,status:string): Promise<IVendor | null>
     getVendorsAwaitingApproval(): Promise<any>; 
+    addReview(vendorId: string, userId: string, userName:string,comment: string, rating: number): Promise<IVendor |null>
 
 }
 export default IvendorRepository

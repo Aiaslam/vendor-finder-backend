@@ -23,7 +23,7 @@ import GetVendorAvailabilityService from "../../services/vendorService/getVendor
 import EditVendorAvailabilityService from "../../services/vendorService/EditVendorAvailabilityService";
 import DeleteSlotService from "../../services/vendorService/deleteSlot";
 // const userRepository = new UserRepositoryImpl(userRepositoryMongo);
-
+import AddReviewToVendor from "../../services/vendorService/addReview";
 import VendorController from "../../controllers/vendorController";
 
 // const vendorRepository = new VendorRepositoryMongo();
@@ -96,6 +96,7 @@ class DIVendorContainer {
     const getVendorAvailabilityService = new GetVendorAvailabilityService(vendorAvailabilityRepo);
     const editVendorAvailabilityService = new EditVendorAvailabilityService(vendorAvailabilityRepo);
     const deleteSlotService = new DeleteSlotService(vendorAvailabilityRepo);
+        const addReviewToVendor = new AddReviewToVendor(vendorRepository);
 
     this.instances.set('CompleteProfileService', completeProfileService);
     this.instances.set('EditVendorService', editVendorService);
@@ -108,6 +109,7 @@ class DIVendorContainer {
     this.instances.set('GetVendorAvailabilityService', getVendorAvailabilityService);
     this.instances.set('EditVendorAvailabilityService', editVendorAvailabilityService);
     this.instances.set('DeleteSlotService', deleteSlotService);
+    this.instances.set('AddReviewToVendor', addReviewToVendor);
 
     // Controller - set after all services
     this.instances.set('VendorController', new VendorController(
@@ -123,7 +125,8 @@ class DIVendorContainer {
       authService,
       getVendorAvailabilityService,
       editVendorAvailabilityService,
-      deleteSlotService
+      deleteSlotService,
+      addReviewToVendor
     ));
   }
 
